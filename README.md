@@ -577,3 +577,17 @@ Get-FileHash .\build\TunShiTianDi-HD2D.zip -Algorithm SHA256
 林克斯有权授权的原创程序代码采用 [0BSD](LICENSE)，允许自由使用、修改、再分发和商用。游戏名称、原作内容、汉化内容、图像、音乐、字体及引擎等分别保留其权利与许可。详见 [第三方内容与使用范围](THIRD_PARTY.md)。
 
 本作由爱好者独立制作，与原作权利人无官方合作或授权背书关系。
+
+
+---
+
+## iOS 进化（fork 说明）
+
+本 fork 在上游 [Quantum-Links/TunShiTianDi.Godot](https://github.com/Quantum-Links/TunShiTianDi.Godot) v1.0.0 基础上，记录并验证了 iOS 未签名 IPA 的云编译路线。游戏本体与素材的功劳归原作者林克斯，在此致谢；本 fork 不公开分发 IPA / APK 等二进制文件。
+
+- **触控补丁**：上游触控控件原本只在 Android 启用（`OS.has_feature("android")`），iOS 编译时改为 Android 或 iOS 均启用（`OS.has_feature("android") or OS.has_feature("ios")`），复用原有虚拟方向键与 A/B 按钮。
+- **横屏**：`project.godot` 增加 `window/handheld/orientation.ios=4`，并将生成的 `Info.plist` 方向限定为 `UIInterfaceOrientationLandscapeLeft` / `LandscapeRight`。
+- **云编译**：GitHub Actions 使用 `macos-26` runner（Godot 4.7.2 导出模板需要 iOS 26 SDK，`macos-15` 会因符号缺失链接失败），补 iOS 导出预设后以 `CODE_SIGNING_ALLOWED=NO` 编译未签名 IPA，artifact 仅保留 1 天。
+- **$0 预算**：编译前将 Actions 月预算设为 $0 并开启超限停用，只用免费额度，不产生付费超额。
+- **重签安装**：未签名 IPA 不能直接安装，需用自己的 Apple ID / 证书通过侧载工具重签后装到设备；Bundle ID 可按需改成自己的。
+- **安卓版**：请直接到[上游 Releases](https://github.com/Quantum-Links/TunShiTianDi.Godot/releases)下载官方 APK，本 fork 不另行上传二进制。
